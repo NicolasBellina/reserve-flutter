@@ -1,14 +1,41 @@
 #!/bin/sh
+# Point d'entrée reproductible pour Flutter, Android et les caches locaux.
 set -eu
 export FLUTTER_SUPPRESS_ANALYTICS=true
 export DART_SUPPRESS_ANALYTICS=true
-export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-/tmp/reserve-config}"
-if command -v flutter >/dev/null 2>&1; then
-  exec flutter "$@"
+reserve_root="$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)"
+reserve_tools="$(dirname "$reserve_root")/.tools"
+
+if [ -n "${FLUTTER_ROOT:-}" ] && [ -x "$FLUTTER_ROOT/bin/flutter" ]; then
+  reserve_flutter="$FLUTTER_ROOT/bin/flutter"
+elif command -v flutter >/dev/null 2>&1; then
+  reserve_flutter="$(command -v flutter)"
+elif [ -x "$HOME/development/flutter/bin/flutter" ]; then
+  reserve_flutter="$HOME/development/flutter/bin/flutter"
+else
+  printf '%s\n' 'Installez Flutter stable et ajoutez son dossier bin au PATH (voir README.md).' >&2
+  exit 127
 fi
-if [ -x /tmp/flutter-tp-sdk/bin/flutter ]; then
-  export PUB_CACHE="${PUB_CACHE:-/tmp/flutter-tp-pub-cache}"
-  exec /tmp/flutter-tp-sdk/bin/flutter "$@"
+
+export PATH="$(dirname "$reserve_flutter"):$PATH"
+
+# Préfère un SDK complet aux seules platform-tools installées par Homebrew.
+if [ -z "${ANDROID_HOME:-}" ]; then
+  if [ -d "$HOME/Library/Android/sdk/platforms" ]; then
+    export ANDROID_HOME="$HOME/Library/Android/sdk"
+  elif [ -d "$reserve_tools/android-sdk/platforms" ]; then
+    export ANDROID_HOME="$reserve_tools/android-sdk"
+  fi
 fi
-printf '%s\n' 'Installez Flutter stable et ajoutez son dossier bin au PATH.' >&2
-exit 127
+if [ -n "${ANDROID_HOME:-}" ]; then
+  export ANDROID_SDK_ROOT="$ANDROID_HOME"
+fi
+if [ -z "${JAVA_HOME:-}" ] && [ -d '/Applications/Android Studio.app/Contents/jbr/Contents/Home' ]; then
+  export JAVA_HOME='/Applications/Android Studio.app/Contents/jbr/Contents/Home'
+fi
+if [ -z "${GRADLE_USER_HOME:-}" ] && [ -d "$reserve_tools/gradle-cache" ]; then
+  export GRADLE_USER_HOME="$reserve_tools/gradle-cache"
+fi
+
+cd "$reserve_root"
+exec "$reserve_flutter" "$@"

@@ -358,7 +358,7 @@ packages:
     source: hosted
     version: "2.4.3"
   sqlite3:
-    dependency: "direct dev"
+    dependency: transitive
     description:
       name: sqlite3
       sha256: b1ec21d306ddbec59a88ae3682ad81728561f7105db78fea0fdd67f06911a519

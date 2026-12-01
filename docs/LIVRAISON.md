@@ -10,7 +10,13 @@ Transférer l'APK sur le téléphone, l'ouvrir, autoriser ponctuellement l'insta
 adb install -r livraison/reserve-1.0.0.apk
 ```
 
-L'APK livré a été installé et exécuté sur un émulateur Android 16 ARM64. Le sélecteur natif, les fichiers, les erreurs et la persistance après arrêt forcé ont été vérifiés hors connexion ; voir [la recette exécutée](android/RECETTE_EXECUTEE.md). Pour le correcteur sur Windows, suivre [la notice dédiée](INSTALLATION_WINDOWS.md). Un APK ne s'installe pas sur iPhone.
+L'APK livré a été installé et exécuté sur un émulateur Android 16 ARM64. Le sélecteur natif, les fichiers, les erreurs et la persistance après arrêt forcé ont été vérifiés hors connexion ; les [captures et journaux Android](android/) sont conservés. Sur Windows, installer cet APK dans un émulateur Android d'Android Studio ou le transférer sur un téléphone Android. Un APK ne s'installe pas sur iPhone.
+
+## Compilation après réorganisation — 1er décembre 2026
+
+Le code actuel a été compilé avec `./tool/flutterw build apk --release`. Le nouvel APK est disponible dans `build/app/outputs/flutter-apk/app-release.apk` : Réserve 1.0.0 (code 1), `fr.nicolasbellina.reserve`, API minimale 24 et cible 36. La clé personnelle existante est réutilisée ; aucun secret n'a été remplacé ou publié.
+
+La signature v2 est valide et l'alignement est correct : [signature actuelle](apk-signature-current.txt), [alignement actuel](apk-alignement-current.txt), [SHA-256 actuel](apk-current-sha256.txt), [journal de compilation](build-apk.txt). Le fichier de `livraison/` et la release déjà publiée ne sont pas remplacés par cette compilation locale. La recette Android de cette version reste à exécuter, aucun appareil Android n'étant connecté lors de cette intervention.
 
 ## Reconstruire sur ce Mac
 

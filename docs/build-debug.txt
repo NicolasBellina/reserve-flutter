@@ -1,0 +1,11 @@
+[1/1] Android SDK
+  ├─ [1/6] android-arm-profile/darwin-x64                          374ms
+  ├─ [2/6] android-arm-release/darwin-x64                          212ms
+  ├─ [3/6] android-arm64-profile/darwin-x64                        392ms
+  ├─ [4/6] android-arm64-release/darwin-x64                        220ms
+  ├─ [5/6] android-x64-profile/darwin-x64                          345ms
+  └─ [6/6] android-x64-release/darwin-x64                          249ms
+Running Gradle task 'assembleDebug'...                          
+Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+Running Gradle task 'assembleDebug'...                             82,5s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk

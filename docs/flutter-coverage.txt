@@ -1,0 +1,71 @@
+Resolving dependencies...
+Downloading packages...
+  code_assets 1.2.1 (2.2.0 available)
+  dev_build 1.2.1 (1.2.2+1 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  native_toolchain_c 0.19.2 (0.19.6 available)
+  process_run 1.4.2 (1.4.4+1 available)
+  sqflite 2.4.5 (2.4.6 available)
+  sqflite_android 2.4.5 (2.4.6 available)
+  sqflite_common 2.5.15 (2.5.17 available)
+  sqflite_common_ffi 2.4.5 (2.4.7 available)
+  sqflite_common_ffi_web 1.2.0 (1.3.1 available)
+  sqflite_darwin 2.4.5 (2.4.6 available)
+  sqflite_platform_interface 2.4.3 (2.4.4 available)
+  sqlite3 3.9.0 (3.9.2 available)
+  synchronized 3.5.0 (3.6.1+1 available)
+  test_api 0.7.12 (0.7.15 available)
+  vector_math 2.4.0 (2.4.4 available)
+Got dependencies!
+16 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/repositories/sqlite_lot_repository_test.dart
+00:00 +0: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/models/pantry_summary_test.dart: bilan vide sans division par zéro
+00:00 +1: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/repositories/sqlite_lot_repository_test.dart: une base v1 existante est conservée après la réorganisation
+00:00 +2: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/repositories/sqlite_lot_repository_test.dart: une base v1 existante est conservée après la réorganisation
+00:00 +3: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/repositories/sqlite_lot_repository_test.dart: une base v1 existante est conservée après la réorganisation
+00:00 +4: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/models/food_lot_test.dart: dates calculées par calendrier et borne des trois jours
+00:00 +5: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/repositories/sqlite_lot_repository_test.dart: CRUD SQLite persiste après fermeture et réouverture
+00:00 +6: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/repositories/sqlite_lot_repository_test.dart: CRUD SQLite persiste après fermeture et réouverture
+00:00 +7: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/repositories/sqlite_lot_repository_test.dart: CRUD SQLite persiste après fermeture et réouverture
+00:00 +8: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/repositories/sqlite_lot_repository_test.dart: fusion atomique : erreur SQL annule aussi les premières lignes
+00:00 +9: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/controllers/pantry_controller_test.dart: loading, empty et erreur récupérable
+00:00 +10: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/controllers/pantry_controller_test.dart: loading, empty et erreur récupérable
+Lecture SQLite : StateError
+00:00 +11: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/repositories/sqlite_lot_repository_test.dart: fermeture attend les écritures déjà demandées
+00:00 +12: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/repositories/sqlite_lot_repository_test.dart: fermeture attend les écritures déjà demandées
+00:00 +13: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/controllers/pantry_controller_test.dart: recherche ignore casse, accents et espaces superflus
+00:00 +14: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/repositories/sqlite_lot_repository_test.dart: fusion renvoie aussi les lots déjà présents sur disque
+00:00 +14: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/controllers/pantry_controller_test.dart: échec écriture et suppression conservent la mémoire
+Écriture SQLite : StateError
+Écriture SQLite : StateError
+00:00 +15: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/repositories/sqlite_lot_repository_test.dart: fusion renvoie aussi les lots déjà présents sur disque
+00:00 +16: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/repositories/sqlite_lot_repository_test.dart: fusion renvoie aussi les lots déjà présents sur disque
+00:00 +17: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/repositories/sqlite_lot_repository_test.dart: fusion renvoie aussi les lots déjà présents sur disque
+00:00 +18: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/controllers/pantry_controller_test.dart: aperçu de fusion compte les changements sans modifier les lots
+00:00 +19: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/controllers/pantry_controller_test.dart: aperçu invalide refuse la sauvegarde sans modifier les lots
+00:00 +20: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/controllers/pantry_controller_test.dart: disposal pendant chargement ne notifie plus
+00:00 +21: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/controllers/pantry_controller_test.dart: la fusion reprend le résultat réellement persisté
+00:00 +22: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/controllers/pantry_controller_test.dart: changer le statut conserve identité et dates malgré une horloge en retard
+00:00 +23: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/controllers/pantry_controller_test.dart: les listes exposées sont des instantanés non modifiables
+00:00 +24: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/controllers/pantry_controller_test.dart: un contrôleur libéré ne lance plus de lecture ni écriture
+00:00 +25: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/controllers/pantry_controller_test.dart: écritures et rechargement concurrents sont refusés
+00:00 +26: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/services/backup_codec_test.dart: export puis import JSON sans perte, y compris accents
+00:00 +27: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/services/backup_codec_test.dart: doublons, version inconnue et fichier malformé refusés
+00:00 +28: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/services/backup_codec_test.dart: limite de taille vérifiée avant analyse
+00:00 +29: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/services/document_service_test.dart: le sélecteur de fichiers est réservé à Android
+00:00 +30: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/services/document_service_test.dart: export transmet le JSON au canal natif et respecte une annulation
+00:00 +31: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/services/document_service_test.dart: import retourne le texte ou null si le sélecteur est annulé
+00:00 +32: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/unit/services/document_service_test.dart: erreur native transmise pour affichage dans la page
+00:00 +33: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/widget/pantry_flow_test.dart: formulaire validé, création, modification et suppression confirmée
+00:02 +34: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/widget/pantry_flow_test.dart: échec écriture conserve le formulaire et permet une nouvelle tentative
+Écriture SQLite : StateError
+00:02 +35: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/widget/pantry_flow_test.dart: erreur de lecture visible puis réessayer
+Lecture SQLite : StateError
+00:02 +36: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/widget/pantry_flow_test.dart: chargement réellement visible
+00:02 +37: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/widget/pantry_flow_test.dart: JSON invalide refusé sans changement
+00:02 +38: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/widget/pantry_flow_test.dart: aperçu JSON annulable puis fusion confirmée
+00:02 +39: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/widget/pantry_flow_test.dart: petit écran et texte agrandi restent défilants
+00:02 +40: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/widget/pantry_flow_test.dart: recherche et filtres ne changent pas le bilan global
+00:02 +41: /Users/nicolasbellina/Documents/ESGI M2/Flutter/projet_final/test/widget/pantry_flow_test.dart: sélecteur Android : annulation puis import confirmé (variant: TargetPlatform.android)
+00:03 +42: All tests passed!
