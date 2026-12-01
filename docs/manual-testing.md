@@ -2,9 +2,19 @@
 
 ## Statut au 1er décembre 2026
 
-La nouvelle architecture est vérifiée par analyse, tests automatisés et compilation Android release. Aucun appareil Android n'était connecté lors de cette intervention : `flutter devices` affiche macOS et Chrome uniquement. Le scénario ci-dessous reste **à exécuter sur Android avec le nouvel APK**. Les captures déjà présentes dans `docs/android/captures/` appartiennent à la livraison initiale du 5 novembre 2026 ; elles ne prouvent pas cette nouvelle recette.
+Le 1er décembre, la recette a utilisé une instance temporaire de l’émulateur Android 16 (API 36, ARM64), lancée avec `-read-only -no-snapshot`. Le mode avion était actif. L’APK du 5 novembre était déjà installé. La commande `adb install -r` a mis à jour l’application sans effacer sa base. L’empreinte SHA-256 du paquet installé après mise à jour correspond à celle du [nouvel APK de livraison](apk-current-sha256.txt).
 
-Les tests de widgets exécutent les interactions dans Flutter avec un repository de test. Les tests SQLite utilisent une vraie base temporaire sur disque. Le test du sélecteur remplace le canal Android : il ne remplace pas une vérification du sélecteur système sur téléphone.
+| Vérification sur l’APK actuel | Résultat observé |
+|---|---|
+| Mise à jour avec un inventaire existant | La fiche « Yaourts nature bio » du 5 novembre conserve sa quantité de 3 et son statut Consommé. Le formulaire de modification reprend ces valeurs. [Fiche](screenshots/03-fiche.png) et [formulaire](screenshots/04-formulaire.png). |
+| Création par le formulaire | Le formulaire vide puis une quantité nulle provoquent des erreurs. Après correction, le lot « Riz recette » de 2 pièces apparaît dans l’[inventaire](screenshots/01-inventaire.png). |
+| Modification, recherche et filtres | Le lot a été renommé « Riz bio ». La recherche `RIZ  bio` combinée à « Sous 3 jours » le retrouve. « Date dépassée » l’exclut et « Voir tous les lots » le réaffiche. |
+| Bilan hors ligne | L’écran compte 0 lot en stock et 1 consommé, soit 100 % des lots terminés. [Bilan](screenshots/02-bilan.png). |
+| Export par le sélecteur système | Le fichier enregistré dans Téléchargements contient le lot attendu, sa quantité de 3 et son identifiant `5e8277f15296bc4d2627c3cd90066a18`. |
+| Annulation et confirmation | L’annulation d’un import conserve le lot. Annuler la suppression le conserve également. La confirmer affiche l’état de réserve vide. |
+| Restauration et réimport | L’aperçu annonce 1 ajout après suppression et 0 lors du second import. Après arrêt forcé et relance, la fiche du lot restauré affiche toujours 3 pièces et le statut Consommé. [Aperçu](screenshots/05-restauration.png). |
+
+Les tests de widgets vérifient les interactions dans Flutter. La vérification ci-dessus utilise le sélecteur de documents et SQLite de l’APK release. Les captures historiques restent dans `docs/android/captures/`.
 
 ## Préconditions
 
@@ -16,7 +26,7 @@ Les tests de widgets exécutent les interactions dans Flutter avec un repository
 
 ## Parcours principal
 
-Toutes les lignes de cette section ont le statut **à vérifier manuellement sur Android**.
+Ce tableau donne le parcours complet à reproduire. Les résultats effectivement observés sur la version actuelle figurent ci-dessus. Les exemples de noms et de dates peuvent varier.
 
 | Étape | Action | Résultat attendu |
 |---|---|---|
@@ -42,7 +52,7 @@ Toutes les lignes de cette section ont le statut **à vérifier manuellement sur
 
 ## Sauvegarde : scénarios complémentaires
 
-À exécuter manuellement sur Android :
+Scénarios à reproduire pour approfondir la recette. La restauration après suppression et l’absence de doublon ont aussi été vérifiées sur l’émulateur.
 
 1. Exporter un lot, le modifier ensuite, importer l'ancien export : conserver la modification récente.
 2. Supprimer un lot de test puis réimporter sa sauvegarde : restaurer son identité, sans créer de doublon après un second import.
@@ -55,7 +65,7 @@ Toutes les lignes de cette section ont le statut **à vérifier manuellement sur
 - **Étapes :** ouvrir Sauvegardes ; coller `{invalide` ; toucher Vérifier et importer.
 - **Attendu :** erreur de format lisible, aucun aperçu ni écriture, inventaire et bilan conservés ; une sauvegarde valide reste importable ensuite.
 - **Observé automatiquement :** le test widget « JSON invalide refusé sans changement » passe. Le test unitaire « import invalide ne déclenche aucune écriture » passe.
-- **Observé sur Android actuel :** non exécuté dans cette intervention.
+- **Observé sur Android actuel.** L’ouverture du fichier de test `reserve-invalide.json` via le sélecteur a affiché une erreur. La lecture ultérieure de l’export valide a permis de retrouver le lot.
 - **Diagnostic :** `BackupCodec` rejette le document avant tout accès au repository.
 - **Récupération :** remplacer le texte par un export valide, vérifier l'aperçu et confirmer.
 

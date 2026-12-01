@@ -87,22 +87,10 @@ Le manifeste release ne demande ni Internet, ni stockage général, ni caméra, 
 
 ## Recette sur appareil et limites
 
-`./tool/flutterw devices` ne détecte que macOS et Chrome : [appareils](flutter-devices.txt). Aucun nouvel essai manuel Android ni capture de cette version n'a été réalisé. Les captures et exports du 5 novembre 2026 sont conservés dans `docs/android/` avec leur provenance ; ils ne sont pas présentés comme une validation de cette refactorisation. Aucun dossier `screenshots/` vide ni capture artificielle n'est créé.
+Le [premier relevé Flutter](flutter-devices.txt) listait macOS et Chrome. Lors du contrôle final, l’émulateur `Reserve_API_36` a été retrouvé dans le répertoire d’outils du projet puis lancé en instance temporaire. L’installation par mise à jour a conservé le lot historique. L’APK installé correspond à l’empreinte de la compilation actuelle et sa signature v2 a été vérifiée de nouveau.
 
-La [recette manuelle](manual-testing.md) contient les 19 étapes du parcours principal, deux échecs contrôlés, les préconditions, résultats attendus, preuves automatisées et vérifications Android restantes, ainsi qu'une présentation orale de quatre minutes.
+La [recette Android](manual-testing.md) présente les observations, les 19 étapes à reproduire et les échecs contrôlés. Les [captures du 1er décembre](screenshots/) documentent l’APK actuel. Le parcours a couvert le CRUD, le refus des saisies invalides, la recherche combinée aux filtres, le bilan, la restauration par le sélecteur système, le réimport sans doublon et la persistance après arrêt forcé, en mode avion.
 
-Restent à vérifier sur appareil : mise à jour de l'APK sans perte de la base réelle, CRUD en mode avion, arrêt forcé/redémarrage, sélecteur système et export/import de fichiers, lisibilité avec clavier et texte agrandi. iOS n'est pas fourni ; Xcode/CocoaPods sont incomplets sur cette machine. Doctor signale aussi plusieurs binaires adb, sans bloquer la compilation.
+Le dernier nettoyage a retiré le fichier Finder `.DS_Store` et deux dossiers temporaires de vérification des diaporamas dans `build/`. Leurs copies PowerPoint avaient exactement les mêmes empreintes que les fichiers livrés. Les 23 fichiers Dart applicatifs sont accessibles par les imports depuis `main.dart`, y compris la branche Web. Après nettoyage, l’analyse reste sans anomalie, les 42 tests passent et la couverture reste de 768 lignes sur 835.
 
-## Évaluation indicative du barème
-
-Cette estimation est argumentée par le code et les preuves locales ; elle ne remplace pas l'évaluation pédagogique et ne valide pas les essais Android restants.
-
-| Critère | Exigences et implémentation | Fichiers et preuves | Reste à vérifier | Estimation |
-|---|---|---|---|---|
-| Parcours métier et différenciation /5 | CRUD, recherche combinée aux filtres, bilan réel ; export/import JSON validé et transactionnel | `features/pantry/screens/`, contrôleur, codec ; tests unitaires/widgets | Sélecteur réel et parcours complet sur le nouvel APK | 4,5/5 |
-| Persistance et robustesse /4 | SQLite v1, identifiants stables, dates, requêtes paramétrées, rollback, erreurs et accès ordonnés | `core/database/`, repository ; 6 tests SQLite sur disque | Redémarrage forcé et mise à jour sur la base de l'appareil | 3,5/4 |
-| Architecture et justification /4 | Feature First, modèles purs, ChangeNotifier, contrat injectable, configuration centrale ; aucun SQL dans les vues | Arborescence et diagramme dans README/ARCHITECTURE ; imports et analyse vérifiés | Aucun écart identifié dans le périmètre demandé | 4/4 |
-| Tests et qualité /3 | Minimum dépassé : 33 tests unitaires, 9 widgets, analyse sans anomalie, couverture mesurée | Journaux d'analyse, tests, couverture et compilations | Tests Kotlin natifs non automatisés | 3/3 |
-| Expérience utilisateur /2 | Material 3 français, formulaire commun validé, états, confirmations, saisie conservée après erreur | Thème et écrans ; tests widget avec petit écran/texte agrandi | Recette visuelle et tactile sur Android actuel | 1,5/2 |
-| Livraison et présentation /2 | APK signé vérifié, README, architecture, recette, présentation orale et preuves datées | APK local, signature, alignement, rapports | Captures et démonstration Android de la nouvelle compilation | 1,5/2 |
-| **Total indicatif** | | | | **18/20** |
+La vérification tactile du formulaire avec clavier et texte agrandi reste à faire sur appareil. Le thème Material 3 existe, mais certaines couleurs et certains styles de texte récurrents sont encore définis localement dans les widgets. iOS n’est pas livré. Le projet fournit Android et Web.

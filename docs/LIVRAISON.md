@@ -16,7 +16,7 @@ L'APK livré a été installé et exécuté sur un émulateur Android 16 ARM64. 
 
 Le code actuel a été compilé avec `./tool/flutterw build apk --release`. Le nouvel APK est disponible dans `build/app/outputs/flutter-apk/app-release.apk` : Réserve 1.0.0 (code 1), `fr.nicolasbellina.reserve`, API minimale 24 et cible 36. La clé personnelle existante est réutilisée ; aucun secret n'a été remplacé ou publié.
 
-La signature v2 est valide et l'alignement est correct : [signature actuelle](apk-signature-current.txt), [alignement actuel](apk-alignement-current.txt), [SHA-256 actuel](apk-current-sha256.txt), [journal de compilation](build-apk.txt). Le fichier de `livraison/` et la release déjà publiée ne sont pas remplacés par cette compilation locale. La recette Android de cette version reste à exécuter, aucun appareil Android n'étant connecté lors de cette intervention.
+La signature v2 est valide et l'alignement est correct : [signature actuelle](apk-signature-current.txt), [alignement actuel](apk-alignement-current.txt), [SHA-256 actuel](apk-current-sha256.txt), [journal de compilation](build-apk.txt). Le fichier de `livraison/` et la release déjà publiée ne sont pas remplacés par cette compilation locale. La [recette Android du 1er décembre](manual-testing.md) et ses [captures](screenshots/) documentent la mise à jour sur l’émulateur API 36 en mode avion.
 
 ## Reconstruire sur ce Mac
 

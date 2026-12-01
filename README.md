@@ -161,7 +161,10 @@ L'APK de la livraison initiale cible Android 7.0 / API 24 minimum. Sur Windows, 
 
 Les captures et preuves Android du **5 novembre 2026** correspondent à l'APK publié à cette date. Le nettoyage actuel possède ses propres résultats d'analyse, tests et compilation ; il ne constitue pas une nouvelle recette manuelle de cet ancien APK. Les fichiers [signature](docs/apk-signature.txt), [alignement](docs/apk-alignement.txt), [environnement Android](docs/android/environnement.json), [session](docs/android/session.txt) et [export vérifié](docs/android/export-verifie.json) restent les preuves de la livraison initiale.
 
-<img src="docs/android/captures/02-inventaire.png" alt="Inventaire exécuté sur Android lors de la recette initiale" width="250"> <img src="docs/android/captures/05-restauration-apercu.png" alt="Aperçu de restauration depuis le sélecteur Android" width="250">
+Le **1er décembre 2026**, la mise à jour vers l’APK actuel a conservé le lot de test de la première livraison. Les captures suivantes proviennent de cette version sur l’émulateur Android 16 en mode avion. [Recette et résultats](docs/manual-testing.md).
+
+<img src="docs/screenshots/03-fiche.png" alt="Fiche du lot conservé après mise à jour" width="250"> <img src="docs/screenshots/05-restauration.png" alt="Aperçu de restauration du fichier JSON sur Android" width="250">
+
 
 Préparer une démonstration : besoin, création/modification/recherche/suppression, persistance, bilan, export/import hors connexion, puis architecture et limites. Une difficulté à expliquer est la fusion répétée ou partiellement invalide : identifiants stables, validation complète et transaction évitent doublons et imports partiels.
 

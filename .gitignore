@@ -59,6 +59,7 @@ android/local.properties
 *.jks
 *.keystore
 livraison/*.apk
+livraison/~$*.pptx
 *.db
 *.db-shm
 *.db-wal
