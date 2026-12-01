@@ -43,6 +43,50 @@ Future<void> fill(WidgetTester tester) async {
 }
 
 void main() {
+  testWidgets('depuis la fiche : acheter et remettre un article sur la liste', (
+    tester,
+  ) async {
+    final repo = FakeRepository([example(name: 'Crème')]);
+    await tester.pumpWidget(ReserveApp(repository: repo));
+    await tester.pumpAndSettle();
+    await tap(tester, find.text('Crème'));
+    await tap(tester, find.text('Ajouter aux courses'));
+    expect(find.text('Déjà sur la liste de courses'), findsOneWidget);
+      await tap(tester, find.byType(BackButton));
+    await tap(tester, find.text('Courses'));
+    await tester.enterText(find.byType(TextField), ' creme ');
+    await tap(tester, find.byTooltip('Ajouter aux courses'));
+    expect(find.text('Cet article est déjà à acheter.'), findsOneWidget);
+    await tap(tester, find.text('Crème'));
+    expect(find.text('Achetés'), findsOneWidget);
+    expect((await repo.shoppingItems()).single.bought, isTrue);
+    await tap(tester, find.byTooltip('Ajouter aux courses'));
+    expect(find.text('Achetés'), findsNothing);
+    expect((await repo.shoppingItems()).single.bought, isFalse);
+    expect(repo.items.single.quantity, 4);
+    expect(repo.items.single.status, LotStatus.available);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('courses sans stock : une écriture refusée conserve la saisie', (
+    tester,
+  ) async {
+    final repo = FakeRepository()..failWrite = true;
+    await tester.pumpWidget(ReserveApp(repository: repo));
+    await tester.pumpAndSettle();
+    await tap(tester, find.text('Courses'));
+    await tester.enterText(find.byType(TextField), 'Pain');
+    await tap(tester, find.byTooltip('Ajouter aux courses'));
+    expect(find.textContaining('Enregistrement impossible'), findsOneWidget);
+    expect(await repo.shoppingItems(), isEmpty);
+    repo.failWrite = false;
+    await tap(tester, find.byTooltip('Ajouter aux courses'));
+    expect(find.widgetWithText(CheckboxListTile, 'Pain'), findsOneWidget);
+    await tap(tester, find.byTooltip('Retirer Pain des courses'));
+    expect(find.textContaining('Votre liste est vide'), findsOneWidget);
+    expect(await repo.shoppingItems(), isEmpty);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
   testWidgets(
     'formulaire validé, création, modification et suppression confirmée',
     (tester) async {

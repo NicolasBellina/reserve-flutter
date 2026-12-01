@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../controllers/pantry_controller.dart';
 import '../widgets/lot_card.dart';
+import '../widgets/shopping_basket_icon.dart';
 import '../widgets/pantry_feedback.dart';
 import '../widgets/summary_view.dart';
+import '../widgets/shopping_view.dart';
 import 'backup_screen.dart';
 import 'lot_detail_screen.dart';
 import 'lot_form_screen.dart';
@@ -91,6 +93,11 @@ class _PantryScreenState extends State<PantryScreen> {
               selectedIcon: Icon(Icons.pie_chart),
               label: 'Bilan',
             ),
+            NavigationDestination(
+              icon: ShoppingBasketIcon(),
+              selectedIcon: ShoppingBasketIcon(filled: true),
+              label: 'Courses',
+            ),
           ],
         ),
       );
@@ -123,6 +130,7 @@ class _PantryScreenState extends State<PantryScreen> {
         ),
       );
     }
+    if (_tab == 2) return ShoppingView(controller: c);
     final summary = c.summary;
     if (_tab == 1) return SummaryView(summary: summary);
     final lots = c.visible;

@@ -6,7 +6,15 @@ class AppDatabase {
   AppDatabase({DatabaseFactory? factory, this.databasePath})
     : _factory = factory ?? databaseFactory;
 
-  static const schemaVersion = 1;
+  static const schemaVersion = 2;
+
+  static Future<void> _createShoppingTable(Database db) => db.execute('''
+    CREATE TABLE shopping_items (
+      item_key TEXT PRIMARY KEY NOT NULL,
+      name TEXT NOT NULL,
+      bought INTEGER NOT NULL CHECK(bought IN (0, 1))
+    )
+  ''');
 
   final DatabaseFactory _factory;
   final String? databasePath;
@@ -40,6 +48,10 @@ class AppDatabase {
           )
         ''');
         await db.execute('CREATE INDEX lots_expiry ON lots(expiry)');
+        await _createShoppingTable(db);
+      },
+      onUpgrade: (db, oldVersion, newVersion) async {
+        if (oldVersion < 2) await _createShoppingTable(db);
       },
     ),
   );

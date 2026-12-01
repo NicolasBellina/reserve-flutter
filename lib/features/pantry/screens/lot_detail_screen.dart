@@ -153,6 +153,30 @@ class LotDetailScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 10),
                         TextButton.icon(
+                          onPressed:
+                              controller.busy ||
+                                  controller.needsBuying(lot.name)
+                              ? null
+                              : () async {
+                                  final ok = await controller.addToShopping(
+                                    lot.name,
+                                  );
+                                  if (context.mounted && !ok) {
+                                    message(
+                                      context,
+                                      controller.error ?? 'Réessayez.',
+                                    );
+                                  }
+                                },
+                          icon: const Icon(Icons.add_shopping_cart),
+                          label: Text(
+                            controller.needsBuying(lot.name)
+                                ? 'Déjà sur la liste de courses'
+                                : 'Ajouter aux courses',
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        TextButton.icon(
                           onPressed: controller.busy
                               ? null
                               : () => _delete(context, lot),

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:reserve/features/pantry/models/food_lot.dart';
+import 'package:reserve/features/pantry/models/shopping_item.dart';
 import 'package:reserve/features/pantry/repositories/lot_repository.dart';
 
 FoodLot example({
@@ -26,6 +27,23 @@ FoodLot example({
 class FakeRepository implements LotRepository {
   FakeRepository([List<FoodLot>? initial]) : items = [...?initial];
   List<FoodLot> items;
+  final _shopping = <String, ShoppingItem>{};
+
+  @override
+  Future<List<ShoppingItem>> shoppingItems() async => _shopping.values.toList();
+
+  @override
+  Future<void> saveShoppingItem(ShoppingItem item) async {
+    checkWrite();
+    _shopping[item.key] = item;
+  }
+
+  @override
+  Future<void> deleteShoppingItem(String key) async {
+    checkWrite();
+    _shopping.remove(key);
+  }
+
   bool failRead = false, failWrite = false;
   Completer<void>? blocker;
   void checkWrite() {

@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../models/backup_preview.dart';
 import '../models/food_lot.dart';
 import '../models/pantry_summary.dart';
+import '../models/shopping_item.dart';
 import '../repositories/lot_repository.dart';
 import '../services/backup_codec.dart';
 
@@ -27,6 +28,17 @@ class PantryController extends ChangeNotifier {
   final DateTime Function() clock;
   final _codec = BackupCodec();
   List<FoodLot> _lots = const [];
+  final _shopping = <String, ShoppingItem>{};
+  List<ShoppingItem> get shoppingItems => _shopping.values.toList()
+    ..sort(
+      (a, b) => a.bought == b.bought
+          ? a.key.compareTo(b.key)
+          : a.bought
+          ? 1
+          : -1,
+    );
+
+  bool needsBuying(String name) => _shopping[_normalize(name)]?.bought == false;
   LoadState _state = LoadState.loading;
   String _query = '';
   LotFilter _filter = LotFilter.stock;
@@ -110,8 +122,12 @@ class PantryController extends ChangeNotifier {
     _notify();
     try {
       final lots = await _repository.all();
+      final shopping = await _repository.shoppingItems();
       if (_disposed) return;
       _lots = List.unmodifiable(lots);
+      _shopping
+        ..clear()
+        ..addEntries(shopping.map((item) => MapEntry(item.key, item)));
       _setDataState();
     } catch (e) {
       if (_disposed) return;
@@ -163,6 +179,25 @@ class PantryController extends ChangeNotifier {
   Future<bool> delete(String id) => _write(() => _repository.delete(id), (_) {
     _lots = List.unmodifiable(_lots.where((lot) => lot.id != id));
   });
+
+  Future<bool> addToShopping(String name) {
+    final key = _normalize(name);
+    if (key.isEmpty || needsBuying(name)) return Future.value(false);
+    return _saveShopping((key: key, name: name.trim(), bought: false));
+  }
+
+  Future<bool> setBought(ShoppingItem item, bool bought) =>
+      _saveShopping((key: item.key, name: item.name, bought: bought));
+
+  Future<bool> _saveShopping(ShoppingItem item) => _write(
+    () => _repository.saveShoppingItem(item),
+    (_) => _shopping[item.key] = item,
+  );
+
+  Future<bool> removeShopping(String key) => _write(
+    () => _repository.deleteShoppingItem(key),
+    (_) => _shopping.remove(key),
+  );
 
   Future<bool> setStatus(String id, LotStatus status) async {
     final lot = lotById(id);

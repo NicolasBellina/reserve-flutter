@@ -54,6 +54,10 @@ void main() {
     await legacy.close();
 
     expect((await repo.all()).single.toMap(), original.toMap());
+    expect(await repo.shoppingItems(), isEmpty);
+    const purchased = (key: 'lait', name: 'Lait', bought: true);
+    await repo.saveShoppingItem((key: 'lait', name: 'Lait', bought: false));
+    await repo.saveShoppingItem(purchased);
     await repo.save(
       original.withStatus(LotStatus.consumed, DateTime.utc(2026, 12, 1)),
     );
@@ -66,6 +70,11 @@ void main() {
       expect(restored.id, original.id);
       expect(restored.createdAt, original.createdAt);
       expect(restored.status, LotStatus.consumed);
+      expect(await reopened.shoppingItems(), [purchased]);
+      await reopened.deleteShoppingItem('lait');
+      await reopened.close();
+      expect(await reopened.shoppingItems(), isEmpty);
+      expect((await reopened.all()).single.toMap(), restored.toMap());
     } finally {
       await reopened.close();
     }

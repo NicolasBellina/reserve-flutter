@@ -2,6 +2,7 @@ import 'package:sqflite/sqflite.dart';
 
 import '../../../core/database/app_database.dart';
 import '../models/food_lot.dart';
+import '../models/shopping_item.dart';
 import 'lot_repository.dart';
 
 /// Stockage SQLite commun à Android, au Web et aux tests sur disque.
@@ -20,6 +21,33 @@ class SqliteLotRepository implements LotRepository {
 
   @override
   Future<List<FoodLot>> all() => _database.run(_read);
+
+  @override
+  Future<List<ShoppingItem>> shoppingItems() => _database.run((db) async {
+    final rows = await db.query('shopping_items');
+    return [
+      for (final row in rows)
+        (
+          key: row['item_key'] as String,
+          name: row['name'] as String,
+          bought: row['bought'] == 1,
+        ),
+    ];
+  });
+
+  @override
+  Future<void> saveShoppingItem(ShoppingItem item) => _database.run((db) async {
+    await db.insert('shopping_items', {
+      'item_key': item.key,
+      'name': item.name,
+      'bought': item.bought ? 1 : 0,
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
+  });
+
+  @override
+  Future<void> deleteShoppingItem(String key) => _database.run((db) async {
+    await db.delete('shopping_items', where: 'item_key = ?', whereArgs: [key]);
+  });
 
   @override
   Future<void> save(FoodLot lot) => _database.run((db) async {

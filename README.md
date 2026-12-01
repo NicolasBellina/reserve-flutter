@@ -47,6 +47,7 @@ Sur une autre machine, installer Flutter stable compatible avec Dart 3.12+ (Flut
 - Validation du nom, de la quantité, de la date, de l'unité et des longueurs.
 - Recherche par aliment, note ou lieu, insensible aux accents courants ; filtres de statut et d'échéance.
 - Bilan global : lots par emplacement, dates proches/dépassées, consommés/jetés et part consommée.
+- Onglet **Courses** : saisir un article ou toucher **Ajouter aux courses** sur une fiche aliment. Cocher un article le classe dans **Achetés** ; le décocher le remet dans **À acheter**. La croix le retire de la liste sans toucher au stock.
 - Persistance SQLite après fermeture et redémarrage, sans réseau.
 - Export/import JSON versionné avec aperçu, confirmation et fusion atomique sans doublon.
 - Interface Material 3 en français ; chargement, inventaire vide, absence de résultats et erreurs visibles. En cas d'échec d'enregistrement, le formulaire conserve la saisie.
@@ -62,7 +63,7 @@ flowchart LR
     Screen[Écrans et widgets] -->|FoodLot, actions| Controller[PantryController : ChangeNotifier]
     Controller -->|FoodLot| Contract[LotRepository]
     Contract --> Repository[SqliteLotRepository]
-    Repository --> Database[AppDatabase : ouverture et schéma v1]
+    Repository --> Database[AppDatabase : ouverture et schéma v2]
     Database --> SQLite[(reserve.db)]
     Controller -->|état, modèles, notifyListeners| Screen
 ```
@@ -103,7 +104,7 @@ Le [guide d'architecture](docs/ARCHITECTURE.md) détaille les responsabilités, 
 
 | Choix | Justification |
 |---|---|
-| **SQLite, `sqflite` et `path`** | Données structurées disponibles hors ligne ; requêtes paramétrées, transactions et dates stables. Schéma versionné en v1. |
+| **SQLite, `sqflite` et `path`** | Données disponibles hors ligne. Le schéma v2 ajoute la table des courses sans modifier les lots existants. |
 | **`ChangeNotifier` et `ListenableBuilder`** | Un inventaire partagé entre quelques écrans suffit à ce mécanisme Flutter. Le contrôleur est créé une seule fois puis libéré avec ses ressources. |
 | **Repository injectable** | Le contrôleur dépend d'un contrat, sans connaître le pilote. Les tests simulent les erreurs ou utilisent une vraie base temporaire. |
 | **`flutter_localizations`** | Interface et composants Material en français, sans ressource distante au démarrage. |
@@ -118,7 +119,7 @@ L'inventaire est chargé en mémoire, ce qui convient à un garde-manger personn
 
 `BackupCodec` valide tout le fichier avant toute écriture : application Réserve, version 1, identifiants uniques, champs valides et limite de **2 Mo UTF-8 / 5 000 lots**. Un aperçu annonce les ajouts et modifications. L'utilisateur peut annuler.
 
-À identifiant égal, seule une version strictement plus récente remplace le lot. La fusion SQLite est transactionnelle : une erreur annule l'ensemble. Réimporter le même fichier ne crée aucun doublon. Le schéma SQLite et le format JSON sont conservés en v1 pour rester compatibles avec les données existantes.
+À identifiant égal, seule une version strictement plus récente remplace le lot. La fusion SQLite est transactionnelle : une erreur annule l'ensemble. Réimporter le même fichier ne crée aucun doublon. Le format JSON reste en v1 : il sauvegarde les lots, pas la liste de courses. Un import ne modifie pas les courses de l’appareil.
 
 ## Vérifications
 

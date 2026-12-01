@@ -173,7 +173,7 @@ class _BackupScreenState extends State<BackupScreen> {
                 ),
                 const SizedBox(height: 12),
                 const Text(
-                  'Exportez vos lots dans un fichier JSON, puis importez-le sur un autre appareil. Toutes les opérations fonctionnent hors connexion.',
+                  'Exportez vos lots dans un fichier JSON pour les retrouver sur un autre appareil. La liste de courses reste sur cet appareil et ne figure pas dans le fichier.',
                 ),
                 const SizedBox(height: 24),
                 if (widget.documents.supportsFiles)
